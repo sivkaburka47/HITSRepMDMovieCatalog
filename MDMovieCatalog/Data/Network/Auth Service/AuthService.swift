@@ -59,6 +59,9 @@ final class AuthService: TokenRefresher, AuthServiceProtocol {
             case .success(let response):
                 self.currentToken = response.token
                 self.keychainService.saveToken(response.token)
+                self.keychainService.saveCredentials(
+                    LoginCredentials(username: data.userName, password: data.password)
+                )
                 completion(.success(()))
                 
             case .failure(let error):
@@ -66,7 +69,7 @@ final class AuthService: TokenRefresher, AuthServiceProtocol {
             }
         }
     }
-    
+
     func logout(completion: @escaping () -> Void) {
         authService.logout { [weak self] _ in
             guard let self = self else { return }
@@ -97,9 +100,11 @@ final class AuthService: TokenRefresher, AuthServiceProtocol {
                         keychainService.saveToken(response.token)
                         finishRefresh(success: true)
 
-                    case .failure:
-                        currentToken = nil
-                        keychainService.deleteAll()
+                    case .failure(let error):
+                        if isCredentialsRejected(error) {
+                            currentToken = nil
+                            keychainService.deleteAll()
+                        }
                         finishRefresh(success: false)
                     }
                 }
@@ -113,5 +118,16 @@ final class AuthService: TokenRefresher, AuthServiceProtocol {
         pendingRefreshCompletions.removeAll()
 
         completions.forEach { $0(success) }
+    }
+
+    private func isCredentialsRejected(_ error: NetworkServiceError) -> Bool {
+        switch error {
+        case .unauthorized:
+            return true
+        case .requestFailed(let status, _):
+            return status == .badRequest || status == .unauthorized || status == .forbidden
+        default:
+            return false
+        }
     }
 }
