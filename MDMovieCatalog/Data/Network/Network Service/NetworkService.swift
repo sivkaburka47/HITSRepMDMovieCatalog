@@ -27,9 +27,7 @@ final class NetworkService {
         endpoint: Endpoint,
         completion: @escaping (Result<T, NetworkServiceError>) -> Void
     ) {
-        performRequest(endpoint: endpoint) { [weak self] result in
-            guard let self = self else { return }
-            
+        performRequest(endpoint: endpoint) { [self] result in
             switch result {
             case .success(let (data, _)):
                 do {
@@ -65,6 +63,7 @@ final class NetworkService {
 extension NetworkService {
     private func performRequest(
         endpoint: Endpoint,
+        isRetry: Bool = false,
         completion: @escaping (Result<(Data, HTTPURLResponse), NetworkServiceError>) -> Void
     ) {
         let request: URLRequest
@@ -78,31 +77,41 @@ extension NetworkService {
             return
         }
         
-        session.data(for: request) { [weak self] result in
-            guard let self = self else { return }
-            
+        session.data(for: request) { [self] result in
             switch result {
             case .success(let (data, response)):
                 completion(.success((data, response)))
-                
+
             case .failure(let error):
-                if case .requestFailed(let status, let data) = error, status == .unauthorized {
-                    if endpoint is AuthEndpointProtocol {
-                        completion(.failure(.unauthorized))
-                        return
-                    }
-                    
-                    self.tokenRefresher?.refreshToken { [weak self] success in
-                        guard let self = self else { return }
-                        if success {
-                            self.performRequest(endpoint: endpoint, completion: completion)
-                        } else {
-                            completion(.failure(.unauthorized))
-                        }
-                    }
-                } else {
+                guard case .requestFailed(let status, _) = error,
+                      status == .unauthorized,
+                      host.supportsTokenRefresh else {
                     completion(.failure(error))
+                    return
                 }
+
+                handleUnauthorized(endpoint: endpoint, isRetry: isRetry, completion: completion)
+            }
+        }
+    }
+
+    private func handleUnauthorized(
+        endpoint: Endpoint,
+        isRetry: Bool,
+        completion: @escaping (Result<(Data, HTTPURLResponse), NetworkServiceError>) -> Void
+    ) {
+        guard !isRetry,
+              !(endpoint is AuthEndpointProtocol),
+              let tokenRefresher = tokenRefresher else {
+            completion(.failure(.unauthorized))
+            return
+        }
+
+        tokenRefresher.refreshToken { [self] success in
+            if success {
+                performRequest(endpoint: endpoint, isRetry: true, completion: completion)
+            } else {
+                completion(.failure(.unauthorized))
             }
         }
     }

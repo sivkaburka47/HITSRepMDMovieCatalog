@@ -20,6 +20,15 @@ enum APIHost {
         }
     }
     
+    var supportsTokenRefresh: Bool {
+        switch self {
+        case .kreosoft:
+            return true
+        case .kinopoisk:
+            return false
+        }
+    }
+
     func baseHeaders(token: String) -> [String: String] {
         switch self {
         case .kreosoft:
