@@ -43,6 +43,7 @@
 		E64326CC2CC9812E007F6D47 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = E64326A12CC9812E007F6D47 /* OFL.txt */; };
 		E64326CD2CC9812E007F6D47 /* README.txt in Resources */ = {isa = PBXBuildFile; fileRef = E64326A22CC9812E007F6D47 /* README.txt */; };
 		E64326CE2CC9812E007F6D47 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E64326A52CC9812E007F6D47 /* Assets.xcassets */; };
+		E66973FD30D3168200A86AA3 /* KeyChainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E66973FC30D3168200A86AA3 /* KeyChainService.swift */; };
 		E69413822CCA321300C19F17 /* Movie.swift in Sources */ = {isa = PBXBuildFile; fileRef = E69413812CCA320F00C19F17 /* Movie.swift */; };
 		E69413842CCA322700C19F17 /* MovieRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = E69413832CCA322100C19F17 /* MovieRepository.swift */; };
 		E69413862CCA324000C19F17 /* FetchMoviesUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = E69413852CCA323700C19F17 /* FetchMoviesUseCase.swift */; };
@@ -142,6 +143,7 @@
 		E64326A22CC9812E007F6D47 /* README.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = README.txt; sourceTree = "<group>"; };
 		E64326A52CC9812E007F6D47 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E64326A62CC9812E007F6D47 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E66973FC30D3168200A86AA3 /* KeyChainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyChainService.swift; sourceTree = "<group>"; };
 		E69413812CCA320F00C19F17 /* Movie.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Movie.swift; sourceTree = "<group>"; };
 		E69413832CCA322100C19F17 /* MovieRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieRepository.swift; sourceTree = "<group>"; };
 		E69413852CCA323700C19F17 /* FetchMoviesUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FetchMoviesUseCase.swift; sourceTree = "<group>"; };
@@ -308,6 +310,7 @@
 		E643266C2CC9812E007F6D47 /* Data */ = {
 			isa = PBXGroup;
 			children = (
+				E66973F930D3165900A86AA3 /* KeyChain */,
 				E64326672CC9812E007F6D47 /* Models */,
 				E643266A2CC9812E007F6D47 /* Network */,
 				E643266B2CC9812E007F6D47 /* Repositories */,
@@ -548,6 +551,14 @@
 				E64326A72CC9812E007F6D47 /* Resources */,
 			);
 			path = MDMovieCatalog;
+			sourceTree = "<group>";
+		};
+		E66973F930D3165900A86AA3 /* KeyChain */ = {
+			isa = PBXGroup;
+			children = (
+				E66973FC30D3168200A86AA3 /* KeyChainService.swift */,
+			);
+			path = KeyChain;
 			sourceTree = "<group>";
 		};
 		E6B37F5C2CDC06E7004345D0 /* FriendsScreen */ = {
@@ -894,6 +905,7 @@
 				E6FB14282CCE432400E79D62 /* ProfileViewModel.swift in Sources */,
 				E64326BF2CC9812E007F6D47 /* MoviesViewController.swift in Sources */,
 				E69413862CCA324000C19F17 /* FetchMoviesUseCase.swift in Sources */,
+				E66973FD30D3168200A86AA3 /* KeyChainService.swift in Sources */,
 				E6CAEB1A3096461200C7B028 /* NetworkProtocols.swift in Sources */,
 				E64326C02CC9812E007F6D47 /* ProfileViewController.swift in Sources */,
 				E6CAEA9530960AD000C7B028 /* NetworkService.swift in Sources */,
