@@ -20,6 +20,7 @@ final class AuthService: TokenRefresher, AuthServiceProtocol {
     
     private(set) var currentToken: String?
     
+    private let refreshQueue = DispatchQueue(label: "AuthService.refreshQueue")
     private var isRefreshing = false
     private var pendingRefreshCompletions: [(Bool) -> Void] = []
     
@@ -77,41 +78,40 @@ final class AuthService: TokenRefresher, AuthServiceProtocol {
     }
     
     func refreshToken(completion: @escaping (Bool) -> Void) {
-        if isRefreshing {
+        refreshQueue.async { [self] in
             pendingRefreshCompletions.append(completion)
-            return
-        }
-        
-        isRefreshing = true
-        pendingRefreshCompletions.append(completion)
-        
-        guard let credentials = keychainService.loadCredentials() else {
-            finishRefresh(success: false)
-            return
-        }
-        
-        authService.login(credentials: credentials) { [weak self] result in
-            guard let self = self else { return }
-            
-            switch result {
-            case .success(let response):
-                self.currentToken = response.token
-                self.keychainService.saveToken(response.token)
-                self.finishRefresh(success: true)
-                
-            case .failure:
-                self.currentToken = nil
-                self.keychainService.deleteAll()
-                self.finishRefresh(success: false)
+
+            guard !isRefreshing else { return }
+            isRefreshing = true
+
+            guard let credentials = keychainService.loadCredentials() else {
+                finishRefresh(success: false)
+                return
+            }
+
+            authService.login(credentials: credentials) { [self] result in
+                refreshQueue.async { [self] in
+                    switch result {
+                    case .success(let response):
+                        currentToken = response.token
+                        keychainService.saveToken(response.token)
+                        finishRefresh(success: true)
+
+                    case .failure:
+                        currentToken = nil
+                        keychainService.deleteAll()
+                        finishRefresh(success: false)
+                    }
+                }
             }
         }
     }
-    
+
     private func finishRefresh(success: Bool) {
         isRefreshing = false
         let completions = pendingRefreshCompletions
         pendingRefreshCompletions.removeAll()
-        
+
         completions.forEach { $0(success) }
     }
 }
