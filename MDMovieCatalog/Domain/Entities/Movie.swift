@@ -10,7 +10,7 @@ import Foundation
 struct Movie {
     let id: String
     let title: String
-    let coverImageURL: URL
+    let coverImageURL: URL?
     let year: Int
     let country: String
     let genres: [String]
