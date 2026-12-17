@@ -15,11 +15,11 @@ enum AuthEndpoint: Endpoint, AuthEndpointProtocol {
     var path: String {
         switch self {
         case .login:
-            return "/api/auth/login"
+            return "/api/account/login"
         case .register:
-            return "/api/auth/register"
+            return "/api/account/register"
         case .logout:
-            return "/api/auth/logout"
+            return "/api/account/logout"
         }
     }
 
