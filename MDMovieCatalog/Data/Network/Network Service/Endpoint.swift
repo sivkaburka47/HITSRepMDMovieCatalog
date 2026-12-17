@@ -8,6 +8,7 @@
 import Foundation
 
 protocol Endpoint {
+    var host: APIHost { get }
     var path: String { get }
     var method: HTTPMethod { get }
     var headers: [String:String]? { get }
@@ -16,6 +17,10 @@ protocol Endpoint {
 }
 
 extension Endpoint {
+    
+    var host: APIHost {
+        return .kreosoft
+    }
     
     var headers: [String:String]? {
         return ["Content-Type": "application/json"]

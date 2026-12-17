@@ -11,16 +11,16 @@ final class NetworkService {
     weak var tokenRefresher: TokenRefresher?
     
     private let session: NetworkSessionProtocol
-    private let host: APIHost
+    private let kinopoiskAPIKey: String
     
     private let decoder = JSONDecoder()
     
     init(
-        host: APIHost,
-        session: NetworkSessionProtocol
+        session: NetworkSessionProtocol,
+        kinopoiskAPIKey: String
     ) {
-        self.host = host
         self.session = session
+        self.kinopoiskAPIKey = kinopoiskAPIKey
     }
     
     func request<T: Decodable>(
@@ -85,7 +85,7 @@ extension NetworkService {
             case .failure(let error):
                 guard case .requestFailed(let status, _) = error,
                       status == .unauthorized,
-                      host.supportsTokenRefresh else {
+                      endpoint.host.supportsTokenRefresh else {
                     completion(.failure(error))
                     return
                 }
@@ -119,7 +119,7 @@ extension NetworkService {
     private func makeRequest(endpoint: Endpoint) throws -> URLRequest {
         var components = URLComponents()
         components.scheme = "https"
-        components.host = host.host
+        components.host = endpoint.host.host
         components.path = endpoint.path.hasPrefix("/") ? endpoint.path : "/" + endpoint.path
         components.queryItems = endpoint.queryItems
         
@@ -130,8 +130,7 @@ extension NetworkService {
         var request = URLRequest(url: url)
         request.httpMethod = endpoint.method.rawValue
         
-        let currentToken = tokenRefresher?.currentToken ?? ""
-        var headers = host.baseHeaders(token: currentToken)
+        var headers = endpoint.host.baseHeaders(token: token(for: endpoint.host))
 
         if let endpointHeaders = endpoint.headers {
             headers.merge(endpointHeaders) { _, new in new }
@@ -141,6 +140,15 @@ extension NetworkService {
         request.httpBody = endpoint.body
         
         return request
+    }
+    
+    private func token(for host: APIHost) -> String {
+        switch host {
+        case .kreosoft:
+            return tokenRefresher?.currentToken ?? ""
+        case .kinopoisk:
+            return kinopoiskAPIKey
+        }
     }
     
     private func decode<T: Decodable>(_ data: Data, to type: T.Type) throws -> T {
