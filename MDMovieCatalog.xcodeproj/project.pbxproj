@@ -80,6 +80,9 @@
 		E6CAEAC8309626A200C7B028 /* FilmSearchByFiltersResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEAC7309626A200C7B028 /* FilmSearchByFiltersResponse.swift */; };
 		E6CAEACA309628B200C7B028 /* FilmType.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEAC9309628B200C7B028 /* FilmType.swift */; };
 		E6CAEACC309628D000C7B028 /* FilmSearchByFiltersResponseItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEACB309628D000C7B028 /* FilmSearchByFiltersResponseItem.swift */; };
+		E6CAEAD2309628B200C7B028 /* FilmSearchFilters.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEAD1309628B200C7B028 /* FilmSearchFilters.swift */; };
+		E6CAEAD4309628B200C7B028 /* FilmSearchOrder.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEAD3309628B200C7B028 /* FilmSearchOrder.swift */; };
+		E6CAEAD6309628B200C7B028 /* FilmSearchType.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEAD5309628B200C7B028 /* FilmSearchType.swift */; };
 		E6CAEB1530963B0400C7B028 /* URLSessionWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEB1430963B0400C7B028 /* URLSessionWrapper.swift */; };
 		E6CAEB183096413E00C7B028 /* NetworkServiceErrorUtility.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEB173096413E00C7B028 /* NetworkServiceErrorUtility.swift */; };
 		E6CAEB1A3096461200C7B028 /* NetworkProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEB193096461200C7B028 /* NetworkProtocols.swift */; };
@@ -180,6 +183,9 @@
 		E6CAEAC7309626A200C7B028 /* FilmSearchByFiltersResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilmSearchByFiltersResponse.swift; sourceTree = "<group>"; };
 		E6CAEAC9309628B200C7B028 /* FilmType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilmType.swift; sourceTree = "<group>"; };
 		E6CAEACB309628D000C7B028 /* FilmSearchByFiltersResponseItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilmSearchByFiltersResponseItem.swift; sourceTree = "<group>"; };
+		E6CAEAD1309628B200C7B028 /* FilmSearchFilters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilmSearchFilters.swift; sourceTree = "<group>"; };
+		E6CAEAD3309628B200C7B028 /* FilmSearchOrder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilmSearchOrder.swift; sourceTree = "<group>"; };
+		E6CAEAD5309628B200C7B028 /* FilmSearchType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilmSearchType.swift; sourceTree = "<group>"; };
 		E6CAEB1430963B0400C7B028 /* URLSessionWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLSessionWrapper.swift; sourceTree = "<group>"; };
 		E6CAEB173096413E00C7B028 /* NetworkServiceErrorUtility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkServiceErrorUtility.swift; sourceTree = "<group>"; };
 		E6CAEB193096461200C7B028 /* NetworkProtocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkProtocols.swift; sourceTree = "<group>"; };
@@ -606,6 +612,9 @@
 			children = (
 				E6CAEAC7309626A200C7B028 /* FilmSearchByFiltersResponse.swift */,
 				E6CAEAC9309628B200C7B028 /* FilmType.swift */,
+				E6CAEAD1309628B200C7B028 /* FilmSearchFilters.swift */,
+				E6CAEAD3309628B200C7B028 /* FilmSearchOrder.swift */,
+				E6CAEAD5309628B200C7B028 /* FilmSearchType.swift */,
 				E6CAEACB309628D000C7B028 /* FilmSearchByFiltersResponseItem.swift */,
 			);
 			path = Movie;
@@ -859,6 +868,9 @@
 				E6CAEAB33096174900C7B028 /* MoviesPagedListModel.swift in Sources */,
 				E6CAEB1530963B0400C7B028 /* URLSessionWrapper.swift in Sources */,
 				E6CAEACA309628B200C7B028 /* FilmType.swift in Sources */,
+				E6CAEAD2309628B200C7B028 /* FilmSearchFilters.swift in Sources */,
+				E6CAEAD4309628B200C7B028 /* FilmSearchOrder.swift in Sources */,
+				E6CAEAD6309628B200C7B028 /* FilmSearchType.swift in Sources */,
 				E6CAEAB93096181200C7B028 /* MovieDetailsModel.swift in Sources */,
 				E64326B32CC9812E007F6D47 /* BackButtonView.swift in Sources */,
 				E69413822CCA321300C19F17 /* Movie.swift in Sources */,
