@@ -8,23 +8,19 @@
 import UIKit
 
 class SignInViewController: UIViewController, InputFieldViewDelegate {
+    private let viewModel: SignInViewModel
     
     private var containerView: UIView!
     private var topGradientView: UIView!
     private var bottomGradientView: UIView!
-    
-    private var viewModel: SignInViewModel!
-    
     private var containerMenuView: UIView!
     private var signInButton: ButtonView!
     private var loginInputField: InputFieldView!
     private var passwordInputField: InputFieldView!
     
-    init(appRouter: AppRouter) {
+    init(viewModel: SignInViewModel) {
+        self.viewModel = viewModel
         super.init(nibName: nil, bundle: nil)
-        let apiService = APIService()
-        let loginUserUseCase = LoginUserUseCase(apiService: apiService)
-        viewModel = SignInViewModel(appRouter: appRouter, loginUserUseCase: loginUserUseCase)
     }
     
     required init?(coder: NSCoder) {
@@ -38,25 +34,32 @@ class SignInViewController: UIViewController, InputFieldViewDelegate {
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
         view.addGestureRecognizer(tapGesture)
         
-        viewModel.validationResult = { [weak self] (isValid, message) in
-            guard let self = self else { return }
-            if isValid {
-//                self.showAlert(title: "Успех", message: message ?? "Авторизация прошла успешно", shouldNavigate: true)
-            } else {
-                self.showAlert(title: "Ошибка", message: message ?? "Неизвестная ошибка")
-            }
-        }
-
-        viewModel.onSuccessLogin = { [weak self] in
-            self?.navigateToMain()
-        }
-        
         configureSignInButton()
         configureContainerMenuView()
         configureImageViews()
         configureGradientViews()
         configureHeader()
+        bindViewModel()
+    }
+    
+    private func bindViewModel() {
+        viewModel.onError = { [weak self] message in
+            self?.showAlert(title: "Ошибка", message: message)
+        }
         
+        viewModel.onLoadingChange = { [weak self] isLoading in
+            self?.setLoading(isLoading)
+        }
+    }
+    
+    private func setLoading(_ isLoading: Bool) {
+        view.isUserInteractionEnabled = !isLoading
+        if isLoading {
+            view.endEditing(true)
+            signInButton.changeButtonType(to: .gray)
+        } else {
+            updateSignInButtonState()
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -243,7 +246,7 @@ class SignInViewController: UIViewController, InputFieldViewDelegate {
         let userName = loginInputField.textField.text
         let password = passwordInputField.textField.text
         
-        viewModel.validate(userName: userName, password: password)
+        viewModel.login(username: userName, password: password)
     }
     
     private func updateSignInButtonState() {
@@ -267,17 +270,9 @@ class SignInViewController: UIViewController, InputFieldViewDelegate {
         updateSignInButtonState()
     }
     
-    private func showAlert(title: String, message: String, shouldNavigate: Bool = false) {
+    private func showAlert(title: String, message: String) {
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "OK", style: .default, handler: { [weak self] _ in
-            if shouldNavigate {
-                self?.navigateToMain()
-            }
-        }))
-        self.present(alert, animated: true, completion: nil)
-    }
-
-    private func navigateToMain() {
-        viewModel.navigateToMain()
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
     }
 }

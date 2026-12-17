@@ -12,9 +12,11 @@ class AppRouter {
     
     private var window: UIWindow?
     private var navigationController: UINavigationController?
+    private let appDependency: AppDependency
     
-    init(window: UIWindow?) {
+    init(window: UIWindow?, appDependency: AppDependency = AppDependency()) {
         self.window = window
+        self.appDependency = appDependency
     }
     
     func start() {
@@ -28,12 +30,14 @@ class AppRouter {
     }
     
     func navigateToSignIn() {
-        let signInController = SignInViewController(appRouter: self)
+        let vm = SignInViewModel(dependencies: appDependency, appRouter: self)
+        let signInController = SignInViewController(viewModel: vm)
         self.navigationController?.pushViewController(signInController, animated: true)
     }
     
     func navigateToSignUp() {
-        let signUpController = SignUpViewController(appRouter: self)
+        let viewModel = SignUpViewModel(dependencies: appDependency, appRouter: self)
+        let signUpController = SignUpViewController(viewModel: viewModel)
         self.navigationController?.pushViewController(signUpController, animated: true)
     }
     

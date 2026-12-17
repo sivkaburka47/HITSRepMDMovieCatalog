@@ -8,14 +8,12 @@
 import UIKit
 
 class SignUpViewController: UIViewController, InputFieldViewDelegate {
+    private let viewModel: SignUpViewModel
     
     private var containerView: UIView!
     private var topGradientView: UIView!
     private var bottomGradientView: UIView!
     private var containerMenuView: UIView!
-    
-    private var viewModel: SignUpViewModel!
-    
     private var signUpButton: ButtonView!
     private var loginInputField: InputFieldView!
     private var mailInputField: InputFieldView!
@@ -25,11 +23,9 @@ class SignUpViewController: UIViewController, InputFieldViewDelegate {
     private var birthDateInputField: InputFieldView!
     private var genderSwitchView: GenderSwitchView!
     
-    init(appRouter: AppRouter) {
+    init(viewModel: SignUpViewModel) {
+        self.viewModel = viewModel
         super.init(nibName: nil, bundle: nil)
-        let apiService = APIService()
-        let registerUserUseCase = RegisterUserUseCase(apiService: apiService)
-        viewModel = SignUpViewModel(appRouter: appRouter, registerUserUseCase: registerUserUseCase)
     }
     
     required init?(coder: NSCoder) {
@@ -43,24 +39,32 @@ class SignUpViewController: UIViewController, InputFieldViewDelegate {
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
         view.addGestureRecognizer(tapGesture)
         
-        viewModel.validationResult = { [weak self] (isValid, message) in
-            guard let self = self else { return }
-            if isValid {
-//                self.showAlert(title: "Успех", message: message ?? "Регистрация прошла успешно", shouldNavigate: true)
-            } else {
-                self.showAlert(title: "Ошибка", message: message ?? "Неизвестная ошибка")
-            }
-        }
-        
-        viewModel.onSuccessRegistration = { [weak self] in
-                self?.navigateToMain()
-            }
-        
         configureSignUpButton()
         configureContainerMenuView()
         configureImageViews()
         configureGradientViews()
         configureHeader()
+        bindViewModel()
+    }
+    
+    private func bindViewModel() {
+        viewModel.onError = { [weak self] message in
+            self?.showAlert(title: "Ошибка", message: message)
+        }
+        
+        viewModel.onLoadingChange = { [weak self] isLoading in
+            self?.setLoading(isLoading)
+        }
+    }
+    
+    private func setLoading(_ isLoading: Bool) {
+        view.isUserInteractionEnabled = !isLoading
+        if isLoading {
+            view.endEditing(true)
+            signUpButton.changeButtonType(to: .gray)
+        } else {
+            updateSignUpButtonState()
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -298,15 +302,19 @@ class SignUpViewController: UIViewController, InputFieldViewDelegate {
     }
     
     @objc private func signUpButtonTapped() {
-        let userName = loginInputField.textField.text
-        let name = nameInputField.textField.text
-        let password = passwordInputField.textField.text
-        let confirmPassword = confirmPasswordInputField.textField.text
-        let email = mailInputField.textField.text
-        let birthDate = birthDateInputField.textField.text
-        let gender = genderSwitchView.selectedGender
+        let isBirthDateSelected = !(birthDateInputField.textField.text ?? "").isEmpty
         
-        viewModel.validate(userName: userName, name: name, password: password, confirmPassword: confirmPassword, email: email, birthDate: birthDate, gender: gender)
+        let form = SignUpViewModel.Form(
+            userName: loginInputField.textField.text,
+            name: nameInputField.textField.text,
+            password: passwordInputField.textField.text,
+            confirmPassword: confirmPasswordInputField.textField.text,
+            email: mailInputField.textField.text,
+            birthDate: isBirthDateSelected ? birthDateInputField.datePicker.date : nil,
+            gender: genderSwitchView.selectedGender.flatMap(Gender.init(rawValue:))
+        )
+        
+        viewModel.register(form: form)
     }
     
     private func updateSignUpButtonState() {
@@ -334,18 +342,10 @@ class SignUpViewController: UIViewController, InputFieldViewDelegate {
         updateSignUpButtonState()
     }
         
-    private func showAlert(title: String, message: String, shouldNavigate: Bool = false) {
+    private func showAlert(title: String, message: String) {
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "OK", style: .default, handler: { [weak self] _ in
-            if shouldNavigate {
-                self?.navigateToMain()
-            }
-        }))
-        self.present(alert, animated: true, completion: nil)
-    }
-
-    private func navigateToMain() {
-        viewModel.navigateToMain()
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
     }
 
 }
