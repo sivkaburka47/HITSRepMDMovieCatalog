@@ -86,7 +86,7 @@
 		E6CAEB5C3096497D00C7B028 /* AuthResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEB5B3096497D00C7B028 /* AuthResponse.swift */; };
 		E6CAEB5F30964AD400C7B028 /* TokenRefresher.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEB5E30964AD400C7B028 /* TokenRefresher.swift */; };
 		E6CAEB6130964C3C00C7B028 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEB6030964C3C00C7B028 /* AuthService.swift */; };
-		E6CAEB6330964CEB00C7B028 /* NetworkService + Auth.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEB6230964CEB00C7B028 /* NetworkService + Auth.swift */; };
+		E6CAEB6330964CEB00C7B028 /* NetworkService+Auth.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEB6230964CEB00C7B028 /* NetworkService+Auth.swift */; };
 		E6CAEB6530964E9100C7B028 /* AuthEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEB6430964E9100C7B028 /* AuthEndpoint.swift */; };
 		E6CAEB683096758400C7B028 /* KeyChainServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEB673096758400C7B028 /* KeyChainServiceProtocol.swift */; };
 		E6FB14242CCD835A00E79D62 /* SignOutButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6FB14232CCD835100E79D62 /* SignOutButtonView.swift */; };
@@ -186,7 +186,7 @@
 		E6CAEB5B3096497D00C7B028 /* AuthResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthResponse.swift; sourceTree = "<group>"; };
 		E6CAEB5E30964AD400C7B028 /* TokenRefresher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenRefresher.swift; sourceTree = "<group>"; };
 		E6CAEB6030964C3C00C7B028 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
-		E6CAEB6230964CEB00C7B028 /* NetworkService + Auth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NetworkService + Auth.swift"; sourceTree = "<group>"; };
+		E6CAEB6230964CEB00C7B028 /* NetworkService+Auth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NetworkService+Auth.swift"; sourceTree = "<group>"; };
 		E6CAEB6430964E9100C7B028 /* AuthEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthEndpoint.swift; sourceTree = "<group>"; };
 		E6CAEB673096758400C7B028 /* KeyChainServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyChainServiceProtocol.swift; sourceTree = "<group>"; };
 		E6FB14232CCD835100E79D62 /* SignOutButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignOutButtonView.swift; sourceTree = "<group>"; };
@@ -294,7 +294,7 @@
 				E6CAEB1330963AC000C7B028 /* Session */,
 				E64326682CC9812E007F6D47 /* Endpoints */,
 				E6CAEB193096461200C7B028 /* NetworkProtocols.swift */,
-				E6CAEB6230964CEB00C7B028 /* NetworkService + Auth.swift */,
+				E6CAEB6230964CEB00C7B028 /* NetworkService+Auth.swift */,
 			);
 			path = Network;
 			sourceTree = "<group>";
@@ -832,7 +832,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E6CAEB6330964CEB00C7B028 /* NetworkService + Auth.swift in Sources */,
+				E6CAEB6330964CEB00C7B028 /* NetworkService+Auth.swift in Sources */,
 				E64326A92CC9812E007F6D47 /* AppDelegate.swift in Sources */,
 				E64326AA2CC9812E007F6D47 /* SceneDelegate.swift in Sources */,
 				E6B37F5E2CDC079C004345D0 /* FriendsViewController.swift in Sources */,
