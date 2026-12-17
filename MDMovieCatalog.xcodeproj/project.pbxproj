@@ -96,6 +96,10 @@
 		E6CAEAE6309628B200C7B028 /* ProfileEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEAE5309628B200C7B028 /* ProfileEndpoint.swift */; };
 		E6CAEAE8309628B200C7B028 /* ReviewEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEAE7309628B200C7B028 /* ReviewEndpoint.swift */; };
 		E6CAEB683096758400C7B028 /* KeyChainServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAEB673096758400C7B028 /* KeyChainServiceProtocol.swift */; };
+		E6E138A130D44A0B00F89B95 /* NetworkService+Movies.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6E138A030D44A0B00F89B95 /* NetworkService+Movies.swift */; };
+		E6E138A330D44A2000F89B95 /* NetworkService+Favorites.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6E138A230D44A2000F89B95 /* NetworkService+Favorites.swift */; };
+		E6E138A530D44A2E00F89B95 /* NetworkService+Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6E138A430D44A2E00F89B95 /* NetworkService+Profile.swift */; };
+		E6E138A730D44A4700F89B95 /* NetworkService+Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6E138A630D44A4700F89B95 /* NetworkService+Review.swift */; };
 		E6FB14242CCD835A00E79D62 /* SignOutButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6FB14232CCD835100E79D62 /* SignOutButtonView.swift */; };
 		E6FB14282CCE432400E79D62 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6FB14272CCE431E00E79D62 /* ProfileViewModel.swift */; };
 		E6FB142D2CCFAB9E00E79D62 /* MoviesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6FB142C2CCFAB9900E79D62 /* MoviesViewModel.swift */; };
@@ -203,6 +207,10 @@
 		E6CAEAE5309628B200C7B028 /* ProfileEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEndpoint.swift; sourceTree = "<group>"; };
 		E6CAEAE7309628B200C7B028 /* ReviewEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewEndpoint.swift; sourceTree = "<group>"; };
 		E6CAEB673096758400C7B028 /* KeyChainServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyChainServiceProtocol.swift; sourceTree = "<group>"; };
+		E6E138A030D44A0B00F89B95 /* NetworkService+Movies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NetworkService+Movies.swift"; sourceTree = "<group>"; };
+		E6E138A230D44A2000F89B95 /* NetworkService+Favorites.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NetworkService+Favorites.swift"; sourceTree = "<group>"; };
+		E6E138A430D44A2E00F89B95 /* NetworkService+Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NetworkService+Profile.swift"; sourceTree = "<group>"; };
+		E6E138A630D44A4700F89B95 /* NetworkService+Review.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NetworkService+Review.swift"; sourceTree = "<group>"; };
 		E6FB14232CCD835100E79D62 /* SignOutButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignOutButtonView.swift; sourceTree = "<group>"; };
 		E6FB14272CCE431E00E79D62 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
 		E6FB142C2CCFAB9900E79D62 /* MoviesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoviesViewModel.swift; sourceTree = "<group>"; };
@@ -313,6 +321,10 @@
 				E64326682CC9812E007F6D47 /* Endpoints */,
 				E6CAEB193096461200C7B028 /* NetworkProtocols.swift */,
 				E6CAEB6230964CEB00C7B028 /* NetworkService+Auth.swift */,
+				E6E138A030D44A0B00F89B95 /* NetworkService+Movies.swift */,
+				E6E138A230D44A2000F89B95 /* NetworkService+Favorites.swift */,
+				E6E138A430D44A2E00F89B95 /* NetworkService+Profile.swift */,
+				E6E138A630D44A4700F89B95 /* NetworkService+Review.swift */,
 			);
 			path = Network;
 			sourceTree = "<group>";
@@ -868,6 +880,7 @@
 				E69413842CCA322700C19F17 /* MovieRepository.swift in Sources */,
 				E6CAEAC23096245E00C7B028 /* PersonByNameNameResponse_items.swift in Sources */,
 				E6CAEA9E30960B4100C7B028 /* HTTPStatusCode.swift in Sources */,
+				E6E138A530D44A2E00F89B95 /* NetworkService+Profile.swift in Sources */,
 				E6CAEA9C30960B2C00C7B028 /* NetworkServiceError.swift in Sources */,
 				E6FB14242CCD835A00E79D62 /* SignOutButtonView.swift in Sources */,
 				E694138C2CCA333900C19F17 /* MovieRepositoryImpl.swift in Sources */,
@@ -888,6 +901,7 @@
 				E69413822CCA321300C19F17 /* Movie.swift in Sources */,
 				E6FB15032CD760FF00E79D62 /* FavoriteDeleteAPIEndpoint.swift in Sources */,
 				E6FB15052CD761FC00E79D62 /* DeleteFavoriteUseCase.swift in Sources */,
+				E6E138A730D44A4700F89B95 /* NetworkService+Review.swift in Sources */,
 				E6CAEAC03096231800C7B028 /* PersonByNameResponsePersonByNameResponse.swift in Sources */,
 				E6FB14EF2CD207A300E79D62 /* GameDieButtonView.swift in Sources */,
 				E6CAEAB53096179000C7B028 /* UserShortModel.swift in Sources */,
@@ -918,6 +932,7 @@
 				E6CAEACC309628D000C7B028 /* FilmSearchByFiltersResponseItem.swift in Sources */,
 				E6CAEB5C3096497D00C7B028 /* AuthResponse.swift in Sources */,
 				E64326BA2CC9812E007F6D47 /* SignUpViewController.swift in Sources */,
+				E6E138A130D44A0B00F89B95 /* NetworkService+Movies.swift in Sources */,
 				E6CAEA9330960AAE00C7B028 /* HTTPMethod.swift in Sources */,
 				E64326BB2CC9812E007F6D47 /* SignUpViewModel.swift in Sources */,
 				E694138A2CCA32E500C19F17 /* MovieAPIEndpoint.swift in Sources */,
@@ -928,6 +943,7 @@
 				E6FB14F72CD2B91E00E79D62 /* AddFavoriteUseCase.swift in Sources */,
 				E64326BD2CC9812E007F6D47 /* FeedScreenViewModel.swift in Sources */,
 				E6CAEB183096413E00C7B028 /* NetworkServiceErrorUtility.swift in Sources */,
+				E6E138A330D44A2000F89B95 /* NetworkService+Favorites.swift in Sources */,
 				E6CAEAA93096160400C7B028 /* GenreModel.swift in Sources */,
 				E64326BE2CC9812E007F6D47 /* FeedViewController.swift in Sources */,
 				E6FB14282CCE432400E79D62 /* ProfileViewModel.swift in Sources */,
