@@ -11,7 +11,7 @@ struct ProfileModel: Codable {
     let id: UUID
     let nickName: String?
     let email: String
-    let avatarLink: String
+    let avatarLink: String?
     let name: String
     let birthDate: String
     let gender: Gender
